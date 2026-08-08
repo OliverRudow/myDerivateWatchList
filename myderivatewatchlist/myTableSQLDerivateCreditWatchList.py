@@ -67,7 +67,7 @@ class MyTableSQLDerivateCreditWatchList(myTableSQL.MyTableSQL):
     # Variables for use with SQLite3
     _str_insert_string: str = dataclasses.field(repr=False, default='')
 
-    _list_entire_row: list = dataclasses.field(repr=False, default=list)
+    _list_entire_row: list = dataclasses.field(repr=False, default_factory=list)
 
     def __init__(self, the_sql_connection: sqlite3.Connection,
                  the_sql_cursor: sqlite3.Cursor) -> None:
@@ -421,7 +421,7 @@ class MyTableSQLDerivateCreditWatchList(myTableSQL.MyTableSQL):
         value_4 = self._str_derivate_watch_list_short_date_delta_this_month_credit_column_name
 
         str_text = (f'UPDATE {_table} '
-                    f'SET {_result} = ROUND(CAST('  # Start der Rundung
+                    f'SET {_result} = ROUND(CAST('
                     f'('
                     f'COALESCE({value_1} * s.w_1, 0) + '
                     f'COALESCE({value_2} * s.w_2, 0) + '
@@ -429,12 +429,12 @@ class MyTableSQLDerivateCreditWatchList(myTableSQL.MyTableSQL):
                     f'COALESCE({value_4} * s.w_4, 0)) AS REAL '
                     f') '
                     f'/ '
-                    f'CAST('  # Sicherstellen, dass der Nenner als Zahl gewertet wird
+                    f'CAST('
                     f'(CASE WHEN {value_1} IS NOT NULL THEN s.w_1 ELSE 0 END) + '
                     f'(CASE WHEN {value_2} IS NOT NULL THEN s.w_2 ELSE 0 END) + '
                     f'(CASE WHEN {value_3} IS NOT NULL THEN s.w_3 ELSE 0 END) + '
                     f'(CASE WHEN {value_4} IS NOT NULL THEN s.w_4 ELSE 0 END) '
-                    f'AS REAL), 1) '  # Ende der Rundung auf 1 Nachkommastelle
+                    f'AS REAL), 1) '
                     f'FROM '
                     f'( '
                     f'SELECT '

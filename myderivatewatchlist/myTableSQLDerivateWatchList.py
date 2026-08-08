@@ -77,7 +77,7 @@ class MyTableSQLDerivateWatchList(myTableSQL.MyTableSQL):
     # Variables for use with SQLite3
     _str_insert_string: str = dataclasses.field(repr=False, default='')
 
-    _list_entire_row: list = dataclasses.field(repr=False, default=list)
+    _list_entire_row: list = dataclasses.field(repr=False, default_factory=list)
 
     def __init__(self, the_sql_connection: sqlite3.Connection,
                  the_sql_cursor: sqlite3.Cursor) -> None:
@@ -185,14 +185,14 @@ class MyTableSQLDerivateWatchList(myTableSQL.MyTableSQL):
             {my_special_tuple[self._index_tuple.OPTION_NAME]: my_special_tuple[
                 self._index_tuple.DATA_CONTENT]})
 
-        # column fifty two week high
+        # column fifty-two-week high
         my_special_tuple = myDerivateWatchListDefinitions.TUPLE_DERIVATE_WATCH_LIST_HELD_PERCENT_INSIDERS
 
         self._dict_table_settings.update(
             {my_special_tuple[self._index_tuple.OPTION_NAME]: my_special_tuple[
                 self._index_tuple.DATA_CONTENT]})
 
-        # column fifty two week high
+        # column fifty-two-week high
         my_special_tuple = myDerivateWatchListDefinitions.TUPLE_DERIVATE_WATCH_LIST_HELD_PERCENT_INSTITUTIONS
 
         self._dict_table_settings.update(

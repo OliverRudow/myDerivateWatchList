@@ -30,15 +30,15 @@ class MyDerivateWatchList(mySQLDataBase.MySQLDataBase):
     _my_file: myFileBase.MyFileBase = dataclasses.field(repr=False, default_factory=type(myFileBase.MyFileBase))
 
     # YFinance
-    _my_y_finance: myYFinance.MyYFinance = dataclasses.field(repr=False, default=type(myYFinance.MyYFinance))
+    _my_y_finance: myYFinance.MyYFinance = dataclasses.field(repr=False, default_factory=type(myYFinance.MyYFinance))
 
     # SQL Table Derivate Watch List
     _my_table_sql_derivate_watch_list: myTableSQLDerivateWatchList.MyTableSQLDerivateWatchList = (
-        dataclasses.field(repr=False, default=None))
+        dataclasses.field(repr=False, default_factory=type(myTableSQLDerivateWatchList.MyTableSQLDerivateWatchList)))
 
     # SQL Table Derivate Credit Watch List
     _my_table_sql_derivate_credit_watch_list: myTableSQLDerivateCreditWatchList.MyTableSQLDerivateCreditWatchList = (
-        dataclasses.field(repr=False, default=None))
+        dataclasses.field(repr=False, default_factory=type(myTableSQLDerivateCreditWatchList.MyTableSQLDerivateCreditWatchList)))
 
     # tuple indices
     _int_derivate_watch_list_quote_isin_column_index: int = dataclasses.field(repr=False, default=0)
@@ -57,7 +57,7 @@ class MyDerivateWatchList(mySQLDataBase.MySQLDataBase):
     _int_derivate_watch_list_held_percent_institutions_column_index: int = dataclasses.field(repr=False, default=0)
 
     # table data as list of dict from SQL Data Base
-    _list_table_data: list = dataclasses.field(repr=False, default=list)
+    _list_table_data: list = dataclasses.field(repr=False, default_factory=list)
 
     _int_actual_quote_index: int = dataclasses.field(repr=False, default=0)
 
@@ -65,7 +65,7 @@ class MyDerivateWatchList(mySQLDataBase.MySQLDataBase):
 
     _str_actual_quote_isin: str = dataclasses.field(repr=False, default='')
 
-    _list_column_names: list = dataclasses.field(repr=False, default=list)
+    _list_column_names: list = dataclasses.field(repr=False, default_factory=list)
 
     _int_num_columns: int = dataclasses.field(repr=False, default=0)
 
