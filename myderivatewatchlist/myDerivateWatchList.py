@@ -69,7 +69,7 @@ class MyDerivateWatchList(mySQLDataBase.MySQLDataBase):
 
     _int_num_columns: int = dataclasses.field(repr=False, default=0)
 
-    def __init__(self, y_finance: myYFinance.MyYFinance,
+    def __init__(self, y_finance: Optional[myYFinance.MyYFinance] = None,
                  str_working_directory: Optional[str] = None,
                  str_data_base_filename: Optional[str] = None) -> None:
         super().__init__()
@@ -81,7 +81,18 @@ class MyDerivateWatchList(mySQLDataBase.MySQLDataBase):
         self._my_file = myFileBase.MyFileBase()
 
         # init y_finance
-        self._my_y_finance = y_finance
+        if y_finance is not None:
+
+            # write modus
+            self._my_y_finance = y_finance
+
+        else:
+
+            # read only modus
+            self._my_y_finance = None
+
+            # in read only mode the scan flag shall almost be False
+            self._flag_scan_watch_list = False
 
         # init working directory for Data Base
         if str_working_directory is not None:
@@ -238,9 +249,18 @@ class MyDerivateWatchList(mySQLDataBase.MySQLDataBase):
         self._my_table_sql_derivate_watch_list.set_sql_table_derivate_watch_list_entire_row(
             self._my_y_finance.get_actual_quote_dict_derivate_watch_list_data)
 
+    def check_quote_in_watch_list(self, str_isin_number: str) -> bool:
+
+        return self._my_table_sql_derivate_watch_list.check_sql_table_derivate_watch_list_is_quote_per_isin(
+            str_isin_number)
+
     def evaluate_derivate_credits(self) -> None:
 
         self._my_table_sql_derivate_credit_watch_list.evaluate_derivate_credits()
+
+    def get_derivate_watch_list_data_per_quote_isin(self, str_quote_isin) -> dict:
+
+        return self._my_table_sql_derivate_watch_list.get_derivate_watch_list_date_per_quote_isin(str_quote_isin)
 
 
 

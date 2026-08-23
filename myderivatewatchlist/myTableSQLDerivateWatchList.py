@@ -589,6 +589,63 @@ class MyTableSQLDerivateWatchList(myTableSQL.MyTableSQL):
 
         self._set_sql_table_derivate_watch_list_entire_row()
 
+    def check_sql_table_derivate_watch_list_is_quote_per_isin(self, str_isin: str) -> bool:
+
+        str_text = (f'SELECT * FROM {self._str_sql_schema}.{self._str_table_name} '
+
+                    f'WHERE {self._str_derivate_watch_list_quote_isin_column_name} = "{str_isin}"')
+
+        bool_result = False
+
+        if self._my_sql_connection and self._my_sql_cursor:
+
+            try:
+
+                self._my_sql_cursor.execute(str_text)
+
+                tuple_result = self._my_sql_cursor.fetchone()
+
+                if tuple_result is not None:
+                    bool_result = True
+
+                self._my_sql_connection.commit()
+
+
+            except sqlite3.OperationalError as err:
+
+                print(
+                    f'---- Operational Error in {__title__}, '
+                    f'{self.check_sql_table_derivate_watch_list_is_quote_per_isin.__name__} ----, \n'
+                    f'---- the Text {str_text} has caused an Error {err} ! ----')
+
+                exit(1)
+
+        return bool_result
+
+    def get_derivate_watch_list_date_per_quote_isin(self, str_quote_isin: str) -> dict:
+
+        _data = {}
+
+        self._get_sql_table_derivate_watch_list_quote_per_isin(str_quote_isin)
+
+        self._str_derivate_watch_list_quote_isin_value = str_quote_isin
+
+        _data[self._str_derivate_watch_list_shares_short_column_name] = self._int_derivate_watch_list_shares_short_value
+        _data[self._str_derivate_watch_list_float_shares_column_name] = self._int_derivate_watch_list_float_shares_value
+        _data[self._str_derivate_watch_list_short_percent_of_float_column_name] = self._float_derivate_watch_list_short_percent_of_float_value
+        _data[self._str_derivate_watch_list_shares_outstanding_column_name] = self._int_derivate_watch_list_shares_outstanding_value
+        _data[self._str_derivate_watch_list_short_ratio_column_name] = self._float_derivate_watch_list_short_ratio_value
+        _data[self._str_derivate_watch_list_shares_short_prior_month_column_name] = self._int_derivate_watch_list_shares_short_prior_month_value
+        _data[self._str_derivate_watch_list_short_percent_change_column_name] = self._float_derivate_watch_list_short_percent_change_value
+        _data[self._str_derivate_watch_list_shares_short_previous_month_date_column_name] = self._int_derivate_watch_list_shares_short_previous_month_date_value
+        _data[self._str_derivate_watch_list_date_short_interest_column_name] = self._int_derivate_watch_list_date_short_interest_value
+        _data[self._str_derivate_watch_list_short_date_delta_last_month_column_name] = self._int_derivate_watch_list_short_date_delta_last_month_value
+        _data[self._str_derivate_watch_list_short_date_delta_this_month_column_name] = self._int_derivate_watch_list_short_date_delta_this_month_value
+        _data[self._str_derivate_watch_list_held_percent_insiders_column_name] = self._float_derivate_watch_list_held_percent_insiders_value
+        _data[self._str_derivate_watch_list_held_percent_institutions_column_name] = self._float_derivate_watch_list_held_percent_institutions_value
+
+        return _data
+
 
 if __name__ == "__main__":
     mySQLDB = mySQLDataBase.MySQLDataBase()
