@@ -630,6 +630,7 @@ class MyTableSQLDerivateWatchList(myTableSQL.MyTableSQL):
 
         self._str_derivate_watch_list_quote_isin_value = str_quote_isin
 
+        _data[self._str_derivate_watch_list_quote_isin_column_name] = self._str_derivate_watch_list_quote_isin_value
         _data[self._str_derivate_watch_list_shares_short_column_name] = self._int_derivate_watch_list_shares_short_value
         _data[self._str_derivate_watch_list_float_shares_column_name] = self._int_derivate_watch_list_float_shares_value
         _data[self._str_derivate_watch_list_short_percent_of_float_column_name] = self._float_derivate_watch_list_short_percent_of_float_value
