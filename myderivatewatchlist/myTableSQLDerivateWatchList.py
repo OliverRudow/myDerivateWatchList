@@ -519,71 +519,173 @@ class MyTableSQLDerivateWatchList(myTableSQL.MyTableSQL):
         self._get_sql_table_derivate_watch_list_quote_per_isin(self._str_derivate_watch_list_quote_isin_value)
 
         # shares short
-        self._int_derivate_watch_list_shares_short_value = dict_derivate_watch_list_data[
+        _shares_short_value = dict_derivate_watch_list_data[
             myDerivateWatchListDefinitions.TUPLE_DERIVATE_WATCH_LIST_SHARES_SHORT[
                 self._index_tuple.OPTION_NAME]]
 
+        if isinstance(_shares_short_value, int):
+
+            self._int_derivate_watch_list_shares_short_value = _shares_short_value
+
+        else:
+
+            self._int_derivate_watch_list_shares_short_value = ''
+
         # float shares
-        self._int_derivate_watch_list_float_shares_value = dict_derivate_watch_list_data[
+        _float_shares_value = dict_derivate_watch_list_data[
             myDerivateWatchListDefinitions.TUPLE_DERIVATE_WATCH_LIST_FLOAT_SHARES[
                 self._index_tuple.OPTION_NAME]]
 
-        # float shares
-        self._float_derivate_watch_list_short_percent_of_float_value = dict_derivate_watch_list_data[
+        if isinstance(_float_shares_value, int):
+
+            self._int_derivate_watch_list_float_shares_value = _float_shares_value
+
+        else:
+
+            self._int_derivate_watch_list_float_shares_value = ''
+
+        # short_percent_of_float
+        _short_percent_of_float_value = dict_derivate_watch_list_data[
             myDerivateWatchListDefinitions.TUPLE_DERIVATE_WATCH_LIST_SHORT_PERCENT_OF_FLOAT[
                 self._index_tuple.OPTION_NAME]]
 
+        if isinstance(_short_percent_of_float_value, float):
+
+            self._float_derivate_watch_list_short_percent_of_float_value = _short_percent_of_float_value
+
+        else:
+
+            self._float_derivate_watch_list_short_percent_of_float_value = ''
+
         # shares outstanding
-        self._int_derivate_watch_list_shares_outstanding_value = dict_derivate_watch_list_data[
+        _shares_outstanding_value = dict_derivate_watch_list_data[
             myDerivateWatchListDefinitions.TUPLE_DERIVATE_WATCH_LIST_SHARES_OUTSTANDING[
                 self._index_tuple.OPTION_NAME]]
 
+        if isinstance(_shares_outstanding_value, int):
+
+            self._int_derivate_watch_list_shares_outstanding_value = _shares_outstanding_value
+
+        else:
+
+            self._int_derivate_watch_list_shares_outstanding_value = ''
+
         # short ratio
-        self._float_derivate_watch_list_short_ratio_value = dict_derivate_watch_list_data[
+        _short_ratio_value = dict_derivate_watch_list_data[
             myDerivateWatchListDefinitions.TUPLE_DERIVATE_WATCH_LIST_SHORT_RATIO[
                 self._index_tuple.OPTION_NAME]]
 
+        if isinstance(_short_ratio_value, float):
+
+            self._float_derivate_watch_list_short_ratio_value = _short_ratio_value
+
+        else:
+
+            self._float_derivate_watch_list_short_ratio_value = ''
+
         # shares short prior month
-        self._int_derivate_watch_list_shares_short_prior_month_value = dict_derivate_watch_list_data[
+        _shares_short_prior_month_value = dict_derivate_watch_list_data[
             myDerivateWatchListDefinitions.TUPLE_DERIVATE_WATCH_LIST_SHARES_SHORT_PRIOR_MONTH[
                 self._index_tuple.OPTION_NAME]]
 
+        if isinstance(_shares_short_prior_month_value, int):
+
+            self._int_derivate_watch_list_shares_short_prior_month_value = _shares_short_prior_month_value
+
+        else:
+
+            self._int_derivate_watch_list_shares_short_prior_month_value = ''
+
         # shares short percent change
-        self._float_derivate_watch_list_short_percent_change_value = dict_derivate_watch_list_data[
+        _short_percent_change_value = dict_derivate_watch_list_data[
             myDerivateWatchListDefinitions.TUPLE_DERIVATE_WATCH_LIST_SHORT_PERCENT_CHANGE[
                 self._index_tuple.OPTION_NAME]]
 
+        if isinstance(_short_percent_change_value, float):
+
+            self._float_derivate_watch_list_short_percent_change_value = _short_percent_change_value
+
+        else:
+
+            self._float_derivate_watch_list_short_percent_change_value = ''
 
         # shares short previous math date
-        self._int_derivate_watch_list_shares_short_previous_month_date_value = dict_derivate_watch_list_data[
+        _shares_short_previous_month_date_value = dict_derivate_watch_list_data[
             myDerivateWatchListDefinitions.TUPLE_DERIVATE_WATCH_LIST_SHARES_SHORT_PREVIOUS_MONTH_DATE[
                 self._index_tuple.OPTION_NAME]]
 
+        if isinstance(_shares_short_previous_month_date_value, int):
+
+            self._int_derivate_watch_list_shares_short_previous_month_date_value = _shares_short_previous_month_date_value
+
+        else:
+
+            self._int_derivate_watch_list_shares_short_previous_month_date_value = ''
 
         # date short interest
-        self._int_derivate_watch_list_date_short_interest_value = dict_derivate_watch_list_data[
+        _date_short_interest_value = dict_derivate_watch_list_data[
             myDerivateWatchListDefinitions.TUPLE_DERIVATE_WATCH_LIST_DATE_SHORT_INTEREST[
                 self._index_tuple.OPTION_NAME]]
 
+        if isinstance(_date_short_interest_value, int):
+
+            self._int_derivate_watch_list_date_short_interest_value = _date_short_interest_value
+
+        else:
+
+            self._int_derivate_watch_list_date_short_interest_value = ''
+
         # short date delta last month
-        self._int_derivate_watch_list_short_date_delta_last_month_value = dict_derivate_watch_list_data[
+        _short_date_delta_last_month_value = dict_derivate_watch_list_data[
             myDerivateWatchListDefinitions.TUPLE_DERIVATE_WATCH_LIST_SHORT_DATE_DELTA_LAST_MONTH[
                 self._index_tuple.OPTION_NAME]]
 
+        if isinstance(_short_date_delta_last_month_value, int):
+
+            self._int_derivate_watch_list_short_date_delta_last_month_value = _short_date_delta_last_month_value
+
+        else:
+
+            self._int_derivate_watch_list_short_date_delta_last_month_value = ''
+
         # short date delta this month
-        self._int_derivate_watch_list_short_date_delta_this_month_value = dict_derivate_watch_list_data[
+        _short_date_delta_this_month_value = dict_derivate_watch_list_data[
             myDerivateWatchListDefinitions.TUPLE_DERIVATE_WATCH_LIST_SHORT_DATE_DELTA_THIS_MONTH[
                 self._index_tuple.OPTION_NAME]]
 
+        if isinstance(_short_date_delta_this_month_value, int):
+
+            self._int_derivate_watch_list_short_date_delta_this_month_value = _short_date_delta_this_month_value
+
+        else:
+
+            self._int_derivate_watch_list_short_date_delta_this_month_value = ''
+
         # held percent insiders
-        self._float_derivate_watch_list_held_percent_insiders_value = dict_derivate_watch_list_data[
+        _held_percent_insiders_value = dict_derivate_watch_list_data[
             myDerivateWatchListDefinitions.TUPLE_DERIVATE_WATCH_LIST_HELD_PERCENT_INSIDERS[
                 self._index_tuple.OPTION_NAME]]
 
+        if isinstance(_held_percent_insiders_value, float):
+
+            self._float_derivate_watch_list_held_percent_insiders_value =_held_percent_insiders_value
+
+        else:
+
+            self._float_derivate_watch_list_held_percent_insiders_value = ''
+
         # held percent institutions
-        self._float_derivate_watch_list_held_percent_institutions_value = dict_derivate_watch_list_data[
+        _held_percent_institutions_value = dict_derivate_watch_list_data[
             myDerivateWatchListDefinitions.TUPLE_DERIVATE_WATCH_LIST_HELD_PERCENT_INSTITUTIONS[
                 self._index_tuple.OPTION_NAME]]
+
+        if isinstance(_held_percent_institutions_value, float):
+
+            self._float_derivate_watch_list_held_percent_institutions_value =_held_percent_institutions_value
+
+        else:
+
+            self._float_derivate_watch_list_held_percent_institutions_value = ''
 
         self._built_list_entire_row()
 
