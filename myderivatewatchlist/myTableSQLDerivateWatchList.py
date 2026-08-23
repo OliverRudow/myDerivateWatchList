@@ -251,10 +251,10 @@ class MyTableSQLDerivateWatchList(myTableSQL.MyTableSQL):
         self._int_derivate_watch_list_shares_outstanding_column_index = self.get_column_index_from_list(
             myDerivateWatchListDefinitions.TUPLE_DERIVATE_WATCH_LIST_SHARES_OUTSTANDING)
 
-        self._str_derivate_watch_list_shares_short_column_name = self.get_column_name_from_dict(
+        self._str_derivate_watch_list_short_ratio_column_name = self.get_column_name_from_dict(
             myDerivateWatchListDefinitions.TUPLE_DERIVATE_WATCH_LIST_SHORT_RATIO)
 
-        self._int_derivate_watch_list_shares_short_column_index = self.get_column_index_from_list(
+        self._int_derivate_watch_list_short_ratio_column_index = self.get_column_index_from_list(
             myDerivateWatchListDefinitions.TUPLE_DERIVATE_WATCH_LIST_SHORT_RATIO)
 
         self._str_derivate_watch_list_shares_short_prior_month_column_name = self.get_column_name_from_dict(
