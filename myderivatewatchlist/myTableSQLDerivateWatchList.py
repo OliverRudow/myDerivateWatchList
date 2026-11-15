@@ -24,7 +24,7 @@ class MyTableSQLDerivateWatchList(myTableSQL.MyTableSQL):
 
     _str_derivate_watch_list_name: str = dataclasses.field(repr=False, default='')
 
-    _dict_table_settings: dict[str, tuple] = dataclasses.field(repr=False, default=dict[str, tuple])
+    _dict_table_settings: dict[str, tuple] = dataclasses.field(repr=False, default_factory=dict)
 
     # column indices
     _int_derivate_watch_list_quote_isin_column_index: int = dataclasses.field(repr=False, default=0)
@@ -102,7 +102,7 @@ class MyTableSQLDerivateWatchList(myTableSQL.MyTableSQL):
 
         # add date to table name
         if self._flag_add_date_2_file_name:
-            self.set_table_name(myAuxiliary.add_date_2_object_name(self.get_table_name, 'tailing'))
+            self.set_table_name(myAuxiliary.add_date_2_object_name(self.get_table_name(), 'tailing'))
 
         # column quote isin
         my_special_tuple = myDerivateWatchListDefinitions.TUPLE_DERIVATE_WATCH_LIST_QUOTE_ISIN

@@ -1,12 +1,18 @@
 [tool.poetry]
 name = "myderivatewatchlist"
-version = "0.1.0"
+version = "1.0.0"
 description = "A Python package that defines a derivate watch list."
 authors = ["oliverrudow <oliver.rudow@googlemail.com>"]
 readme = "README.md"
 
 [tool.poetry.dependencies]
 python = "^3.14"
+mytuple = {path = "../myTuple", develop = true}
+myDataBase = {path = "../myDataBase", develop = true}
+myFileBase = {path = "../myFileBase", develop = true}
+mySharesDefinition = {path = "../mySharesDefinition", develop = true}
+myYFinance = {path = "../myYFinance", develop = true}
+myAuxiliary = {path = "../myAuxiliary", develop = true}
 
 [build-system]
 requires = ["poetry-core"]

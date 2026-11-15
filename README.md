@@ -2,28 +2,32 @@
 
 myDerivateWatchList is a package that holds the SQLite tables of a derivate watch list.
 
-# Installation
+## Installation
 
 Install the package easily via `pip`:
 
-pip install myDerivateWatchList
+```bash
+pip install myderivatewatchlist
+```
 
 ## Project Structure
 
 Since this package contains multiple files, here is a quick overview of how the modules interact:
 
-mySharesDefinition/   
-├── __init__.py.    
-├── myDerivateWatchList.py.                   
-├── myTableSQLDerivateWatchList.py.     
-├── myTableSQLDerivateCreditWatchList.py.
-
+myderivatewatchlist/
+├── __init__.py
+├── myDerivateWatchList.py
+├── myTableSQLDerivateWatchList.py
+├── myTableSQLDerivateCreditWatchList.py
 
 ## Documentation & API
-Link to your full documentation here (e.g., Read the Docs) or briefly describe the primary classes and functions of each file.
+
+The main class `MyDerivateWatchList` manages the SQLite database for tracking derivate watch list data, including short interest, shares outstanding, and credit evaluation.
 
 ## Contributing
-How can other developers help with the project? Briefly mention how to open issues or submit pull requests.
+
+Contributions are welcome. Please open issues or submit pull requests on the project repository.
 
 ## License
-This project is licensed under the [MIT License](https://opensource.org).
+
+This project is licensed under the MIT License.

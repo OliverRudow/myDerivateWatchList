@@ -24,21 +24,21 @@ class MyDerivateWatchList(mySQLDataBase.MySQLDataBase):
 
     """
     # Tuple Definition
-    _index_tuple: myTuple.MyTuple = dataclasses.field(repr=False, default_factory=type(myTuple.MyTuple))
+    _index_tuple: myTuple.MyTuple = dataclasses.field(repr=False, default_factory=myTuple.MyTuple)
 
     # FileBase
-    _my_file: myFileBase.MyFileBase = dataclasses.field(repr=False, default_factory=type(myFileBase.MyFileBase))
+    _my_file: myFileBase.MyFileBase = dataclasses.field(repr=False, default_factory=myFileBase.MyFileBase)
 
     # YFinance
-    _my_y_finance: myYFinance.MyYFinance = dataclasses.field(repr=False, default_factory=type(myYFinance.MyYFinance))
+    _my_y_finance: myYFinance.MyYFinance = dataclasses.field(repr=False, default_factory=myYFinance.MyYFinance)
 
     # SQL Table Derivate Watch List
     _my_table_sql_derivate_watch_list: myTableSQLDerivateWatchList.MyTableSQLDerivateWatchList = (
-        dataclasses.field(repr=False, default_factory=type(myTableSQLDerivateWatchList.MyTableSQLDerivateWatchList)))
+        dataclasses.field(repr=False, default_factory=myTableSQLDerivateWatchList.MyTableSQLDerivateWatchList))
 
     # SQL Table Derivate Credit Watch List
     _my_table_sql_derivate_credit_watch_list: myTableSQLDerivateCreditWatchList.MyTableSQLDerivateCreditWatchList = (
-        dataclasses.field(repr=False, default_factory=type(myTableSQLDerivateCreditWatchList.MyTableSQLDerivateCreditWatchList)))
+        dataclasses.field(repr=False, default_factory=myTableSQLDerivateCreditWatchList.MyTableSQLDerivateCreditWatchList))
 
     # tuple indices
     _int_derivate_watch_list_quote_isin_column_index: int = dataclasses.field(repr=False, default=0)
@@ -115,7 +115,7 @@ class MyDerivateWatchList(mySQLDataBase.MySQLDataBase):
         self._list_column_names = []
 
         # SQL Data Base Name
-        self.set_sql_data_base_name(self._my_file.get_entire_file_name)
+        self.set_sql_data_base_name(self._my_file.get_entire_file_name())
 
         # SQL Data Base Connection Settings
         self.set_sql_connection_timeout(myDerivateWatchListDefinitions.DATA_BASE_TIMEOUT)
@@ -125,7 +125,7 @@ class MyDerivateWatchList(mySQLDataBase.MySQLDataBase):
         # Open SQL DataBase
         self.open_sql_data_base()
 
-        self. _my_table_sql_derivate_watch_list = myTableSQLDerivateWatchList.MyTableSQLDerivateWatchList(
+        self._my_table_sql_derivate_watch_list = myTableSQLDerivateWatchList.MyTableSQLDerivateWatchList(
             self._my_sql_connection,
             self._my_sql_cursor)
 
@@ -133,7 +133,7 @@ class MyDerivateWatchList(mySQLDataBase.MySQLDataBase):
             self._my_sql_connection,
             self._my_sql_cursor)
 
-        self._list_column_names = self. _my_table_sql_derivate_watch_list.get_column_names()
+        self._list_column_names = self._my_table_sql_derivate_watch_list.get_column_names()
 
         if self._list_column_names.__len__() == 0:
 
@@ -161,7 +161,7 @@ class MyDerivateWatchList(mySQLDataBase.MySQLDataBase):
             myDerivateWatchListDefinitions.TUPLE_DERIVATE_WATCH_LIST_QUOTE_ISIN[
                 self._index_tuple.OPTION_NAME])
 
-        self._int_derivate_watch_list_prev_shares_short_column_index = self._list_column_names.index(
+        self._int_derivate_watch_list_shares_short_column_index = self._list_column_names.index(
             myDerivateWatchListDefinitions.TUPLE_DERIVATE_WATCH_LIST_SHARES_SHORT[
                 self._index_tuple.OPTION_NAME])
 
@@ -193,7 +193,7 @@ class MyDerivateWatchList(mySQLDataBase.MySQLDataBase):
             myDerivateWatchListDefinitions.TUPLE_DERIVATE_WATCH_LIST_SHARES_SHORT_PREVIOUS_MONTH_DATE[
                 self._index_tuple.OPTION_NAME])
 
-        self._int_derivate_watch_list_data_short_interest_column_index = self._list_column_names.index(
+        self._int_derivate_watch_list_date_short_interest_column_index = self._list_column_names.index(
             myDerivateWatchListDefinitions.TUPLE_DERIVATE_WATCH_LIST_DATE_SHORT_INTEREST[
                 self._index_tuple.OPTION_NAME])
 
